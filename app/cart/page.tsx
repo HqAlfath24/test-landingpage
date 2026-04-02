@@ -3,6 +3,7 @@
 import { useCart } from '@/contexts/CartContext';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useState } from 'react';
 
 export default function CartPage() {
   const { items, removeFromCart, updateQuantity, totalPrice, clearCart } = useCart();
@@ -50,67 +51,12 @@ export default function CartPage() {
           {/* Cart Items */}
           <div className="lg:col-span-2 space-y-4">
             {items.map((item) => (
-              <div
-                key={item.product.id}
-                className="bg-white rounded-lg shadow-sm p-4 flex gap-4"
-              >
-                <Link href={`/product/${item.product.slug}`} className="flex-shrink-0">
-                  <div className="relative w-24 h-24 rounded-lg overflow-hidden bg-gray-100">
-                    <Image
-                      src={item.product.image_url}
-                      alt={item.product.name}
-                      fill
-                      className="object-cover"
-                      sizes="96px"
-                    />
-                  </div>
-                </Link>
-
-                <div className="flex-1 min-w-0">
-                  <Link href={`/product/${item.product.slug}`}>
-                    <h3 className="font-semibold text-gray-900 hover:text-blue-600 line-clamp-2">
-                      {item.product.name}
-                    </h3>
-                  </Link>
-                  <p className="text-lg font-bold text-blue-600 mt-1">
-                    {item.product.final_price_formatted}
-                  </p>
-                  
-                  <div className="flex items-center gap-4 mt-3">
-                    <div className="flex items-center border border-gray-300 rounded-lg">
-                      <button
-                        onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
-                        className="px-3 py-1 hover:bg-gray-100 transition-colors"
-                      >
-                        -
-                      </button>
-                      <span className="px-4 py-1 border-x border-gray-300 min-w-[3rem] text-center">
-                        {item.quantity}
-                      </span>
-                      <button
-                        onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
-                        className="px-3 py-1 hover:bg-gray-100 transition-colors"
-                        disabled={item.quantity >= item.product.sisastok}
-                      >
-                        +
-                      </button>
-                    </div>
-
-                    <button
-                      onClick={() => removeFromCart(item.product.id)}
-                      className="text-red-600 hover:text-red-700 text-sm font-medium"
-                    >
-                      Hapus
-                    </button>
-                  </div>
-                </div>
-
-                <div className="text-right">
-                  <p className="font-bold text-gray-900">
-                    Rp {(item.product.final_price * item.quantity).toLocaleString('id-ID')}
-                  </p>
-                </div>
-              </div>
+              <CartItem 
+                key={item.product.id} 
+                item={item}
+                onUpdateQuantity={updateQuantity}
+                onRemove={removeFromCart}
+              />
             ))}
 
             <button
@@ -158,5 +104,71 @@ export default function CartPage() {
         </div>
       </div>
     </main>
+  );
+}
+
+function CartItem({ item, onUpdateQuantity, onRemove }: any) {
+  const [imageError, setImageError] = useState(false);
+
+  return (
+    <div className="bg-white rounded-lg shadow-sm p-4 flex gap-4">
+      <Link href={`/product/${item.product.slug}`} className="flex-shrink-0">
+        <div className="relative w-24 h-24 rounded-lg overflow-hidden bg-gray-100">
+          <Image
+            src={imageError ? '/placeholder.svg' : item.product.image_url}
+            alt={item.product.name}
+            fill
+            className="object-cover"
+            sizes="96px"
+            onError={() => setImageError(true)}
+          />
+        </div>
+      </Link>
+
+      <div className="flex-1 min-w-0">
+        <Link href={`/product/${item.product.slug}`}>
+          <h3 className="font-semibold text-gray-900 hover:text-blue-600 line-clamp-2">
+            {item.product.name}
+          </h3>
+        </Link>
+        <p className="text-lg font-bold text-blue-600 mt-1">
+          {item.product.final_price_formatted}
+        </p>
+        
+        <div className="flex items-center gap-4 mt-3">
+          <div className="flex items-center border border-gray-300 rounded-lg">
+            <button
+              onClick={() => onUpdateQuantity(item.product.id, item.quantity - 1)}
+              className="px-3 py-1 hover:bg-gray-100 transition-colors"
+            >
+              -
+            </button>
+            <span className="px-4 py-1 border-x border-gray-300 min-w-[3rem] text-center">
+              {item.quantity}
+            </span>
+            <button
+              onClick={() => onUpdateQuantity(item.product.id, item.quantity + 1)}
+              className="px-3 py-1 hover:bg-gray-100 transition-colors"
+              disabled={item.quantity >= item.product.sisastok}
+            >
+              +
+            </button>
+          </div>
+
+          <button
+            onClick={() => onRemove(item.product.id)}
+            className="text-red-600 hover:text-red-700 text-sm font-medium"
+          >
+            Hapus
+          </button>
+        </div>
+      </div>
+
+      <div className="text-right">
+        <p className="font-bold text-gray-900">
+          Rp {(item.product.final_price * item.quantity).toLocaleString('id-ID')}
+        </p>
+      </div>
+    </div>
   );
 }

@@ -1,12 +1,14 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Product } from '@/types/product';
+import { useState } from 'react';
 
 interface ProductCardProps {
   product: Product;
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
+  const [imageError, setImageError] = useState(false);
   const hasDiscount = product.diskon && parseInt(product.diskon) > 0;
   
   return (
@@ -14,13 +16,14 @@ export default function ProductCard({ product }: ProductCardProps) {
       <article className="group bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow overflow-hidden cursor-pointer">
         <div className="relative aspect-square overflow-hidden bg-gray-100">
           <Image
-            src={product.image_url || '/placeholder.jpg'}
+            src={imageError ? '/placeholder.jpg' : product.image_url}
             alt={product.name}
             fill
             className="object-cover group-hover:scale-105 transition-transform duration-300"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             priority={false}
             quality={85}
+            onError={() => setImageError(true)}
           />
           {hasDiscount && (
             <div className="absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded-md text-xs font-bold">
