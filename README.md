@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Katalog Produk - Landing Page
 
-## Getting Started
+Landing page katalog produk yang dibangun dengan Next.js 15 (App Router), TypeScript, dan Tailwind CSS.
 
-First, run the development server:
+## Struktur Proyek
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+├── app/
+│   ├── layout.tsx          # Root layout dengan metadata SEO
+│   └── page.tsx            # Homepage dengan Server Components
+├── components/
+│   ├── ProductCard.tsx     # Card produk individual
+│   ├── ProductGrid.tsx     # Grid layout produk
+│   ├── ProductList.tsx     # Client Component untuk filter & search
+│   ├── ProductSkeleton.tsx # Loading skeleton
+│   ├── SearchBar.tsx       # Search functionality
+│   ├── CategoryFilter.tsx  # Filter kategori
+│   └── ErrorState.tsx      # Error handling UI
+├── lib/
+│   └── api.ts             # API helper functions
+├── types/
+│   └── product.ts         # TypeScript interfaces
+└── public/
+    └── placeholder.jpg    # Fallback image
+
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Fitur Utama
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- ✅ Server Components untuk SEO optimal
+- ✅ Client Components untuk interaktivitas (search, filter)
+- ✅ Loading skeleton untuk UX yang baik
+- ✅ Error handling yang rapi
+- ✅ Responsive design (Mobile First)
+- ✅ Image optimization dengan next/image
+- ✅ TypeScript strict mode
+- ✅ Metadata dinamis untuk SEO
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Instalasi & Menjalankan
 
-## Learn More
+```bash
+# Install dependencies
+npm install
 
-To learn more about Next.js, take a look at the following resources:
+# Development
+npm run dev
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Build production
+npm run build
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Start production
+npm start
+```
 
-## Deploy on Vercel
+Buka [http://localhost:3000](http://localhost:3000) di browser.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Teknologi
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Next.js 15 (App Router)
+- TypeScript
+- Tailwind CSS
+- Heroicons
+- React 19
+
+## API Integration
+
+API endpoint: `https://api-dev.ziyadbooks.com/api/v1/ecommerce/auth/products/all/category`
+
+Authorization menggunakan Bearer token yang disimpan di environment variables.
